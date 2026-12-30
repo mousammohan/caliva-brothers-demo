@@ -641,7 +641,7 @@ PRODUCTS.forEach(function(p){PRODUCT_BY_ID[p.id]=p;p._search=(p.name+" "+p.cat).
 PRODUCTS.forEach(function(p){RELATED[p.id]=PRODUCTS.filter(function(x){return x.id!==p.id}).sort(function(a,b){return (b.cat===p.cat)-(a.cat===p.cat)}).slice(0,4)});
 function byId(id){return PRODUCT_BY_ID[id]}
 var IMG_W={"assets/9fb21ca0ba.webp":1152,"assets/c8c7d52c62.webp":1920,"assets/7a80e3c007.webp":816,"assets/9284446960.webp":1152,"assets/ab19991f18.webp":1920,"assets/42398b202d.webp":1408,"assets/e6e3d8bae2.webp":1920,"assets/972e8a427f.webp":1152,"assets/e8e1a28f17.webp":1152,"assets/c7d2c91744.webp":1097,"assets/073d6eb9f1.webp":900,"assets/355cf9b38c.webp":1028,"assets/79efc9c83f.webp":693,"assets/854cb71b93.webp":1344,"assets/aa876bb63a.webp":1344,"assets/b594584f02.webp":1344,"assets/e10f0f5e23.webp":1344};
-function ss(src){var w=IMG_W[src];if(!w)return src;var b=src.slice(0,-5),out=[];[480,800,1280].forEach(function(t){if(t<w)out.push(b+"-"+t+".webp "+t+"w")});out.push(src+" "+w+"w");return out.join(", ")}
+function ss(src){return src}
 var HOME_NEW=[1,4,7,13].map(byId),HOME_WANTED=[2,5,10,14].map(byId),POPULAR=[1,4,7,13,10,5].map(byId);
 var CATEGORIES=[["Sneakers",15,IMG.sneak],["Bags",12,IMG.bag],["Clothing",6,IMG.cloth],["Accessories",9,IMG.shades],["Watches",3,IMG.watch]];
 function catCards(sizes){return CATEGORIES.map(function(c){return '<button class="cat-card" data-cat="'+c[0]+'"><img src="'+c[2]+'" srcset="'+ss(c[2])+'" sizes="'+(sizes||"(min-width:800px) 25vw, 72vw")+'" alt="'+c[0]+'" loading="lazy" decoding="async"><span class="vlabel">'+c[0]+'</span><span class="cnt mono">[ '+c[1]+" ]</span></button>"}).join("")}
