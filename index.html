@@ -21,13 +21,17 @@ button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;min-he
 /* header three states */
 #topbar{position:fixed;top:0;left:0;right:0;z-index:90;transition:transform .35s;pointer-events:auto}
 #topbar.hide{transform:translateY(-110%)}
-#announce{height:36px;background:var(--flame);color:#F5F4F0;overflow:hidden;display:flex;align-items:center}
+#announce{height:36px;background:var(--flame);color:#F5F4F0;overflow:hidden;display:flex;align-items:center;justify-content:flex-start}
 #topbar.noannounce #announce{height:0}
-.marquee{display:flex;width:max-content;white-space:nowrap;animation:mq 18s linear infinite;will-change:transform}
+/* announcement text above the header: endless seamless auto-slide.
+   Two identical halves; the track moves exactly one half (-50%) then
+   loops, so the second half lands where the first started — no end,
+   no gap, no jump, on desktop and phone alike. */
+.marquee{display:flex;flex:0 0 auto;width:max-content;min-width:max-content;white-space:nowrap;animation:mq 60s linear infinite;animation-play-state:running;will-change:transform;transform:translate3d(0,0,0)}
 .marquee>span{flex:0 0 auto;padding-right:48px}
 header{position:relative;z-index:2;pointer-events:auto}
 header button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 header{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;transition:background .3s,color .3s,border-color .3s}
 header.cream{background:var(--bone);color:var(--ink);border-bottom:1px solid var(--line)}
 /* home, top of page: no white bar — the hero image itself shows behind the header */
@@ -626,7 +630,7 @@ img{-webkit-user-drag:none}
 </style></head>
 <body>
 <div id="topbar">
- <div id="announce"><div class="marquee mono" id="mq"></div></div>
+ <div id="announce" aria-label="Caliva Brothers — Shoes, Watches, Bags, Clothing, Accessories. Order on WhatsApp."><div class="marquee mono" id="mq"><span>Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; </span><span aria-hidden="true">Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; </span></div></div>
  <header id="hdr" class="clear">
   <button class="menu-btn mono" id="menuBtn" aria-label="Open menu">MENU&nbsp;+</button>
   <button class="logo" data-go="home" aria-label="Caliva Brothers home"><small>Caliva</small><span class="sm">C<b>B</b></span></button>
@@ -975,8 +979,7 @@ function bindCommon(root){
  var wa=root.querySelector("#waBtn");if(wa)wa.onclick=function(){waOpen("Hi Caliva Brothers, I want to join the community for drops and restocks.")};
 }
 /* static chrome */
-var ann="Caliva Brothers &nbsp;·&nbsp; Shoes · Watches · Bags · Clothing · Accessories &nbsp;·&nbsp; Order on WhatsApp &nbsp;·&nbsp; ";
-document.getElementById("mq").innerHTML="<span>"+ann.repeat(3)+"</span><span>"+ann.repeat(3)+"</span>";
+/* announcement marquee content is in the markup above so it slides from first paint */
 document.getElementById("menuNav").innerHTML=MENU.map(function(m,i){var expand=BRANDS[m[1]]?m[1]:"";
  var h=expand?'<button class="menu-expand" data-expand="'+expand+'" aria-expanded="false"><span>'+String(i+1).padStart(2,"0")+"</span>"+m[1]+'<span class="menu-sign" aria-hidden="true">+</span></button>'
  :'<button data-menu="'+m[0]+'"><span>'+String(i+1).padStart(2,"0")+"</span>"+m[1]+"</button>";
