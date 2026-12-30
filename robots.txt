@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://mousammohan.github.io/caliva-brothers-demo/sitemap.xml
