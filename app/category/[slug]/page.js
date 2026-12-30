@@ -1,3 +1,4 @@
+export function generateStaticParams(){return categories.map(c=>({slug:c.slug}))}
 import ShopTemplate from '@/components/shop-template';
 import { categories } from '@/lib/data';
 export default async function Category({ params }) {

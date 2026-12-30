@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 export default {
-  images: { formats: ['image/webp'] },
-  async headers() {
-    return [{ source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
-  },
+  output: 'export',
+  basePath: process.env.GITHUB_PAGES ? '/caliva-brothers-demo' : '',
+  images: { unoptimized: true, formats: ['image/webp'] },
 };

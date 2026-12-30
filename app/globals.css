@@ -548,3 +548,11 @@ button.gallery-slide{border:0;padding:0;cursor:zoom-in}
 .cat-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
 .cat-card{flex:0 0 72%}
 @media (min-width:900px){.cat-card{flex:0 0 31%}}
+
+/* smoothness: transform/opacity only, momentum scroll, lazy sections */
+*{-webkit-tap-highlight-color:transparent}
+.cat-rail,.rail{-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+img{content-visibility:auto}
+a,button{transition:opacity .18s ease,transform .18s ease}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

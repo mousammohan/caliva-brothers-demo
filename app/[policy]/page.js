@@ -1,3 +1,4 @@
+export function generateStaticParams(){return Object.keys(policies).map(policy=>({policy}))}
 import { notFound } from 'next/navigation';
 import { policies } from '@/lib/data';
 export default async function Policy({ params }) {
