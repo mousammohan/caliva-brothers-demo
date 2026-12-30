@@ -652,7 +652,7 @@ var REVIEWS=[
 {q:"Demo preview with sample products and prices. Final range coming soon.",n:"Caliva Brothers"}];
 function inr(n){return "₹"+n.toLocaleString("en-IN")+".00"}
 var WA_LINK="https://wa.me/?text=";
-function waOpen(text){window.open(WA_LINK+encodeURIComponent(text),"_blank")}
+function waOpen(text){if(text.indexOf("I want to order")>-1){var n=prompt("Your name");if(n===null)return;var a=prompt("Your address");if(a===null)return;text+="\nName: "+n+"\nAddress: "+a}window.open(WA_LINK+encodeURIComponent(text),"_blank")}
 function waBagText(){var lines=["Hi Caliva Brothers, I want to order:"];bag.forEach(function(b){var p=byId(b.id);lines.push("- "+p.name+" ("+b.size+") x"+b.qty+" — "+inr(p.price*b.qty))});lines.push("Total: "+inr(bagTotal()));return lines.join("\n")}
 function esc(s){return s.replace(/&/g,"&amp;")}
 function card(p,catLabel){var b=p.badge?'<span class="badge '+(p.badge==="PREMIUM"?"premium":p.badge==="BESTSELLER"?"bestseller":p.badge==="SOLD OUT"?"sold":"new")+'">'+p.badge+"</span>":"";
