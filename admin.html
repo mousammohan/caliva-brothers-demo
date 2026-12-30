@@ -1065,8 +1065,10 @@
 
   /* ---------- Admin login / security ---------- */
   var PASS_KEY = "caliva-brothers-admin-pass-v1";
-  // No default/demo password ships with this page. On first use on a device
-  // the owner sets their own password; only a salted PBKDF2 hash is kept.
+  // No default password ships with this page: a shipped default would be
+  // readable/crackable from the source. On first login on a device (at
+  // handover) the owner sets their own password; only a salted PBKDF2
+  // hash is kept. This static gate is a device lock, not server auth.
   var SESSION_MS = 10 * 60 * 1000; // auto-lock after 10 minutes idle
   var unlocked = false, failedTries = 0, lockUntil = 0;
   var sessionTimer = null, cooldownTimer = null;
@@ -1172,7 +1174,7 @@
     var setup = !storedPass();
     $("lock-title").innerHTML = setup ? "Set <em>Password</em>" : "Admin <em>Login</em>";
     $("lock-sub").textContent = setup
-      ? "Caliva Brothers \u00B7 First time on this device"
+      ? "Caliva Brothers \u00B7 First login on this device"
       : "Caliva Brothers \u00B7 Store Manager";
     $("lock-pass-label").textContent = setup ? "New password" : "Password";
     lockInput.placeholder = setup ? "At least 6 characters" : "Enter admin password";
@@ -1180,7 +1182,7 @@
     $("lock-confirm-wrap").hidden = !setup;
     lockSubmit.textContent = setup ? "Set Password & Open Panel" : "Unlock Panel";
     $("lock-note").textContent = setup
-      ? "Choose a password only you know. You will use it to open this panel on this device."
+      ? "After handover, set your own password here on first login. There is no default password. You can change it later inside the panel."
       : "Admin access only. This panel is separate and not linked from the store homepage.";
   }
 
@@ -1188,7 +1190,7 @@
     e.preventDefault();
     var stored = storedPass();
     if(!stored){
-      // First use on this device: owner sets the password. No default exists.
+      // First login on this device (at handover): owner sets the password.
       var next = lockInput.value, confirm = $("lock-confirm").value;
       if(next.length < 6){ showLockError("Password needs at least 6 characters."); lockInput.focus(); return; }
       if(next !== confirm){ showLockError("Passwords don't match. Type the same password twice."); $("lock-confirm").focus(); return; }
@@ -1295,6 +1297,7 @@
     if(!current){ fail("Enter your current password.", "pass-current"); return; }
     if(next.length < 6){ fail("New password needs at least 6 characters.", "pass-new"); return; }
     if(next !== confirm){ fail("New passwords don't match. Type the same new password twice.", "pass-confirm"); return; }
+    if(next === current){ fail("Choose a new password different from your current one.", "pass-new"); return; }
     var save = $("pass-save");
     save.disabled = true; save.textContent = "Saving\u2026";
     verifyPass(current, storedPass()).then(function(ok){
