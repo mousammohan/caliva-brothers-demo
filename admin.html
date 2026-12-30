@@ -108,8 +108,8 @@
   /* ---------- Product list ---------- */
   .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .card{background:var(--paper);border:1.5px solid var(--line);display:flex;gap:0;overflow:hidden}
-  .thumb{width:132px;flex:0 0 132px;position:relative;background:#F5F4F0;min-height:150px}
-  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:6px;display:block;background:#F5F4F0}
+  .thumb{width:132px;flex:0 0 132px;aspect-ratio:1/1;align-self:flex-start;position:relative;background:#F5F4F0}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;display:block;background:#F5F4F0}
   .thumb .tile{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:8px}
   .thumb .tile .big{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1}
   .thumb .tile .cat{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:5px}
@@ -188,8 +188,8 @@
   .colour-row input[type="color"]{width:56px;min-height:50px;padding:4px;border:1.5px solid var(--line2);border-radius:0;background:var(--paper);cursor:pointer}
 
   .photo-box{border:2px dashed var(--line2);background:var(--paper);padding:14px;display:flex;gap:14px;align-items:center}
-  .photo-prev{width:92px;height:92px;flex:0 0 92px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;position:relative}
-  .photo-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#F5F4F0}
+  .photo-prev{width:92px;height:92px;aspect-ratio:1/1;flex:0 0 92px;background:var(--cream2);display:grid;place-items:center;overflow:hidden;position:relative}
+  .photo-prev img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#F5F4F0}
   .photo-prev .none{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px}
   .photo-actions{min-width:0}
   .photo-actions p{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.5}
@@ -271,7 +271,7 @@
     .stat .num{font-size:29px}
     .head-actions{width:100%}
     .head-actions .btn{flex:1}
-    .thumb{width:112px;flex-basis:112px;min-height:138px}
+    .thumb{width:112px;flex-basis:112px;aspect-ratio:1/1}
     .grid2{grid-template-columns:1fr 1fr;gap:10px}
     .grid2 .span2{grid-column:span 2}
     select.sort{flex:1}
@@ -446,7 +446,7 @@
         <div class="photo-box">
           <div class="photo-prev" id="photo-prev"><span class="none">No photo<br>yet</span></div>
           <div class="photo-actions">
-            <p>Upload a clear photo of the product. It shows on the store card.</p>
+            <p>Upload a clear photo of the product. It is saved 1:1 square with the whole product visible — no crop.</p>
             <div class="row">
               <label class="btn btn-black btn-sm" for="in-photo" style="cursor:pointer">Upload photo</label>
               <button class="btn btn-danger btn-sm" type="button" id="photo-remove" hidden>Remove</button>
@@ -862,12 +862,16 @@
     reader.onload=function(){
       var img=new Image();
       img.onload=function(){
-        // Downscale so local storage doesn't fill up
-        var max=800, w=img.width, h=img.height;
-        var scale=Math.min(1, max/Math.max(w,h));
+        // Save as 1:1 square: whole product visible (contain), padded, never cropped.
+        // Downscale so local storage doesn't fill up.
+        var size=800, w=img.width, h=img.height;
+        var scale=Math.min(size/w, size/h);
+        var dw=Math.round(w*scale), dh=Math.round(h*scale);
         var canvas=document.createElement("canvas");
-        canvas.width=Math.round(w*scale); canvas.height=Math.round(h*scale);
-        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        canvas.width=size; canvas.height=size;
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#F5F4F0"; ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,Math.round((size-dw)/2),Math.round((size-dh)/2),dw,dh);
         setPhoto(canvas.toDataURL("image/jpeg",0.82));
         toast("Photo ready ✓");
       };
